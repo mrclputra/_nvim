@@ -27,7 +27,7 @@ vim.lsp.config('html', {
 })
 
 require('mason-lspconfig').setup({
-  ensure_installed = { 'lua_ls', 'basedpyright', 'clangd', 'cmake', 'glsl_analyzer', 'jsonls', 'html' },
+  ensure_installed = { 'lua_ls', 'basedpyright', 'clangd', 'neocmake', 'glsl_analyzer', 'jsonls', 'html' },
   automatic_enable = true,
 })
 
