@@ -8,7 +8,7 @@ require('mini.misc').setup_auto_root({
 })
 
 require('mini.statusline').setup()
-require('mini.notify').setup()
+require('mini.notify').setup({ lsp_progress = { enable = false } })
 vim.notify = require('mini.notify').make_notify()
 
 require('mini.pairs').setup()
