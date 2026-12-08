@@ -23,7 +23,12 @@ vim.lsp.config('basedpyright', {
    },
 })
 
-vim.lsp.config('neocmake', { cmd_cwd = vim.fn.stdpath('cache') })
+vim.lsp.config('neocmake', {
+   cmd_cwd = vim.fn.stdpath('cache'),
+   init_options = {
+      buildDirectory = vim.fn.stdpath('cache') .. '/neocmake-build',
+   },
+})
 
 -- i like autopep8
 

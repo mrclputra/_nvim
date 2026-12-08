@@ -45,10 +45,20 @@ require('mini.starter').setup()
 
 local map = vim.keymap.set
 
-map('i', '<Tab>', function()
+map({ 'i', 's' }, '<Tab>', function()
+   if vim.snippet.active({ direction = 1 }) then
+      return '<cmd>lua vim.snippet.jump(1)<cr>'
+   end
    if vim.fn.pumvisible() == 0 then return '<Tab>' end
    return vim.fn.complete_info({ 'selected' }).selected == -1 and '<C-n><C-y>' or '<C-y>'
-end, { expr = true, desc = 'accept completion' })
+end, { expr = true, desc = 'accept completion / next snippet placeholder' })
+
+map({ 'i', 's' }, '<S-Tab>', function()
+   if vim.snippet.active({ direction = -1 }) then
+      return '<cmd>lua vim.snippet.jump(-1)<cr>'
+   end
+   return '<S-Tab>'
+end, { expr = true, desc = 'prev snippet placeholder' })
 
 map('n', '<leader>tw', function() require('mini.trailspace').trim() end, { desc = 'trim trailing whitespace' })
 
