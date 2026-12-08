@@ -6,7 +6,6 @@ local langs = {
    'glsl',
 }
 
-require('nvim-treesitter').install(langs)
 
 vim.api.nvim_create_autocmd('FileType', {
    pattern = { 'lua', 'vim', 'help', 'query', 'python', 'c', 'cpp', 'bash', 'sh', 'markdown', 'json', 'yaml', 'glsl' },

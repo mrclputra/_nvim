@@ -23,13 +23,13 @@ vim.lsp.config('basedpyright', {
    },
 })
 
-vim.lsp.config('neocmake', { cmd_cwd = vim.fn.stdpath('cache') })
+vim.lsp.config('neocmake', {})
 
 -- i like autopep8
 
 local function format(buf, async)
    if vim.bo[buf].filetype ~= 'python' then
-      return vim.lsp.buf.format({ bufnr = buf, async = async, timeout_ms = 3000 })
+      return vim.lsp.buf.format({ bufnr = buf, async = async, timeout_ms = 10000 })
    end
    local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
    local res = vim.system({ 'autopep8', '--max-line-length', '120', '-' },
@@ -49,6 +49,14 @@ vim.lsp.config('html', {
             tabSize = 3,
             insertSpaces = true,
          },
+      },
+   },
+})
+
+vim.lsp.config('*', {
+   capabilities = {
+      workspace = {
+         didChangeWatchedFiles = { dynamicRegistration = false },
       },
    },
 })
