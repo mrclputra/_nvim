@@ -1,7 +1,7 @@
 require('satellite').setup({
-  handlers = {
-    gitsigns = {
-      enable = true,
-    },
-  },
+   handlers = {
+      gitsigns = {
+         enable = true,
+      },
+   },
 })

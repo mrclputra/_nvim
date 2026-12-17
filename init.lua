@@ -8,7 +8,7 @@ require('config.gitsigns')
 require('config.satellite')
 require('config.diffview')
 require('config.markdown')
--- require('config.drop')
+-- require('config.drop') -- enable this if you like fun
 require('config.treesitter')
 require('config.lsp')
 require('config.keymaps')
